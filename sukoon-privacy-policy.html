@@ -3,94 +3,765 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سياسة الخصوصية — سكون | Privacy Policy — Sukoon Launcher</title>
+  <meta name="description" content="سياسة الخصوصية لتطبيق سكون (Sukoon) — يعمل محلياً على جهازك بدون إعلانات أو تتبع أو جمع بيانات شخصية." />
+  <title>سياسة الخصوصية — سكون | Privacy Policy — Sukoon</title>
   <style>
     :root {
-      --bg: #F6F1EA;
+      --bg: #F6F2EB;
       --surface: #FFFFFF;
-      --text: #221B14;
-      --sub: #6E6256;
-      --accent: #C58638;
-      --border: rgba(34, 27, 20, 0.10);
+      --surface-soft: #FAF7F2;
+      --text: #1E1812;
+      --sub: #5E5347;
+      --muted: #847768;
+      --accent: #B87424;
+      --accent-soft: rgba(184, 116, 36, 0.10);
+      --accent-border: rgba(184, 116, 36, 0.25);
+      --ok: #256D4A;
+      --ok-soft: rgba(37, 109, 74, 0.10);
+      --border: rgba(30, 24, 18, 0.10);
+      --shadow: 0 12px 36px rgba(30, 24, 18, 0.06);
+      --radius: 20px;
     }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0D0C0A;
+        --surface: #171512;
+        --surface-soft: #1E1B17;
+        --text: #F4EFE8;
+        --sub: #BEB3A4;
+        --muted: #8E8375;
+        --accent: #DCA054;
+        --accent-soft: rgba(220, 160, 84, 0.12);
+        --accent-border: rgba(220, 160, 84, 0.28);
+        --ok: #58B987;
+        --ok-soft: rgba(88, 185, 135, 0.12);
+        --border: rgba(244, 239, 232, 0.10);
+        --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      }
+    }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      padding: 28px 16px 56px;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 0 16px 72px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 780px;
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 0 -16px 28px;
+      padding: 12px 20px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 880px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .lang-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--sub);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 24px;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
-    h1 { margin: 0 0 6px; font-size: 1.6rem; color: var(--accent); }
-    h2 { margin: 24px 0 8px; font-size: 1.15rem; }
-    p, li { color: var(--sub); font-size: 0.96rem; }
-    ul { padding-inline-start: 20px; }
-    .meta { font-size: 0.85rem; color: var(--sub); margin-bottom: 18px; }
-    .divider { height: 1px; background: var(--border); margin: 28px 0; }
-    .en { direction: ltr; text-align: left; }
-    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    .lang-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: color-mix(in srgb, var(--ok) 28%, transparent);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--sub);
+    }
+
+    /* Trust Pillars Grid */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .pillar {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .pillar-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .pillar span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--sub);
+      line-height: 1.55;
+    }
+
+    /* Policy Section Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 1.18rem;
+      color: var(--text);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card > h2:first-of-type {
+      margin-top: 12px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--sub);
+      font-size: 0.96rem;
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-inline-start: 20px;
+    }
+
+    li {
+      color: var(--sub);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Permission Cards */
+    .perm-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .perm-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .perm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .perm-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .pill.opt {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: color-mix(in srgb, var(--ok) 25%, transparent);
+    }
+
+    .perm-item p {
+      margin: 0;
+      font-size: 0.91rem;
+    }
+
+    /* Callout Notice */
+    .callout {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border-inline-start: 3px solid var(--accent);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    /* Responsive Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin: 12px 0 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: start;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    td { color: var(--sub); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Contact Box */
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .en {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .hero, .card { padding: 22px 18px; }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <h1>سياسة الخصوصية — تطبيق سكون (Sukoon Launcher)</h1>
-    <div class="meta">آخر تحديث: ديسمبر 2026 • Package: <code>com.duckteam.sukoonlauncher</code></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#ar">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>سكون — Sukoon Privacy Policy</span>
+      </a>
+      <nav class="lang-nav" aria-label="Language navigation">
+        <a class="lang-btn" href="#ar">العربية</a>
+        <a class="lang-btn" href="#en">English</a>
+      </nav>
+    </div>
+  </header>
 
-    <p>نحن في <strong>سكون</strong> نحترم خصوصيتك بالكامل. صُمّم التطبيق ليعمل <strong>محلياً على جهازك</strong> دون جمع أو بيع أو مشاركة أي بيانات شخصية، ولا يحتوي على إعلانات أو أدوات تتبع.</p>
+  <main class="container">
+    <!-- ==================== ARABIC SECTION ==================== -->
+    <section id="ar" class="hero">
+      <div class="badge-row">
+        <span class="badge ok">بدون إعلانات أو تتبع</span>
+        <span class="badge">يعمل محلياً على جهازك</span>
+        <span class="badge">HTTPS فقط</span>
+      </div>
+      <h1>سياسة الخصوصية — تطبيق سكون (Sukoon)</h1>
+      <div class="meta">
+        آخر تحديث: ديسمبر 2026 &nbsp;•&nbsp; المعرّف: <code>com.duckteam.sukoonlauncher</code>
+      </div>
+      <p class="lead">
+        في <strong>سكون</strong>، خصوصيتك أمانة وأصل في تصميم التطبيق. صُمّم التطبيق ليعمل <strong>محلياً بالكامل على جهازك</strong> دون إنشاء حساب، ودون جمع أو بيع أو مشاركة أي بيانات شخصية، وبلا أي إعلانات أو أدوات تحليل وتتبع.
+      </p>
 
-    <h2>1. البيانات التي لا نجمعها</h2>
-    <ul>
-      <li>لا نجمع اسمك، بريدك الإلكتروني، رقم هاتفك، أو أي معرّفات شخصية.</li>
-      <li>لا نرفع ورد القرآن، الأذكار، الملاحظات، العادات، أو قائمة تطبيقاتك لأي خادم خارجي.</li>
-      <li>جميع بياناتك وإعداداتك تبقى محفوظة محلياً على جهازك فقط.</li>
-    </ul>
-
-    <h2>2. الصلاحيات المستخدمة</h2>
-    <ul>
-      <li><strong>قائمة التطبيقات (QUERY_ALL_PACKAGES):</strong> أساسية لعمل سكون كشاشة رئيسية (Home Launcher) لعرض تطبيقاتك والبحث فيها وتشغيلها محلياً.</li>
-      <li><strong>الموقع الجغرافي (اختياري):</strong> لحساب مواقيت الصلاة واتجاه القبلة محلياً على جهازك دون إرسال موقعك لأي جهة خارجية.</li>
-      <li><strong>خدمة إمكانية الوصول (AccessibilityService API — اختياري):</strong> تُستخدم حصرياً لاكتشاف وحظر مقاطع الريلز والشورتس (YouTube Shorts، Instagram Reels، Facebook Reels) وإغلاق التطبيق عند انتهاء مدة وقفة التأمّل. لا يجمع التطبيق أو يخزّن أو يشارك أي محتوى من شاشتك إطلاقاً.</li>
-      <li><strong>الوصول للإشعارات (اختياري):</strong> لكتم الإشعارات المشتّتة محلياً أثناء وضع التركيز أو وقت الصلاة فقط.</li>
-      <li><strong>الإنترنت:</strong> فقط لتشغيل تلاوة القرآن أو تحميل أصوات الأذان والأذكار الاختيارية.</li>
-    </ul>
-
-    <h2>3. التواصل معنا</h2>
-    <p>لأي استفسار بخصوص الخصوصية أو التطبيق، يمكنك التواصل معنا عبر البريد الإلكتروني: <a href="mailto:mohamedmagdyelsayed7@gmail.com">mohamedmagdyelsayed7@gmail.com</a></p>
-
-    <div class="divider"></div>
-
-    <section class="en">
-      <h1>Privacy Policy — Sukoon Launcher</h1>
-      <div class="meta">Last Updated: December 2026 • Package: <code>com.duckteam.sukoonlauncher</code></div>
-
-      <p><strong>Sukoon Launcher</strong> is built to respect your privacy. It runs <strong>locally on your device</strong> with zero ads, zero trackers, and zero collection or sharing of personal data.</p>
-
-      <h2>1. Data We Do Not Collect</h2>
-      <ul>
-        <li>We do not collect your name, email, phone number, or advertising identifiers.</li>
-        <li>Your Quran progress, Azkar, notes, habits, and installed apps list remain strictly on your device.</li>
-      </ul>
-
-      <h2>2. Permissions &amp; Usage</h2>
-      <ul>
-        <li><strong>Installed Apps (QUERY_ALL_PACKAGES):</strong> Core launcher functionality required to display, search, and launch installed apps on your Home screen.</li>
-        <li><strong>Location (Optional):</strong> Used strictly on-device to compute prayer times and Qibla direction; never transmitted off-device.</li>
-        <li><strong>AccessibilityService API (Optional):</strong> Used exclusively to block short-form video feeds (YouTube Shorts, Instagram Reels, Facebook Reels) and close distracting apps when your chosen Mindful Pause timer ends. Sukoon never collects, stores, or transmits any screen content or personal text.</li>
-        <li><strong>Notification Access (Optional):</strong> Used locally to silence distracting notifications during Focus Mode or prayer time.</li>
-        <li><strong>Internet:</strong> Used only when streaming Quran audio or downloading optional Adhan/Dhikr voice packs.</li>
-      </ul>
-
-      <p>Contact: <a href="mailto:mohamedmagdyelsayed7@gmail.com">mohamedmagdyelsayed7@gmail.com</a></p>
+      <div class="pillars">
+        <div class="pillar">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          <strong>معالجة محلية 100%</strong>
+          <span>بياناتك ومهامك وعباداتك تبقى داخل جهازك فقط ولا تُرفع لأي خادم.</span>
+        </div>
+        <div class="pillar">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+          </svg>
+          <strong>صفر إعلانات وتتبع</strong>
+          <span>لا نستخدم أي SDKs إعلانية أو تحليلية، ولا نطلب معرّف الإعلانات (AD_ID).</span>
+        </div>
+        <div class="pillar">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <strong>تشفير صندوق التركيز</strong>
+          <span>الإشعارات المكتومة تُشفّر محلياً بـ AES-256-GCM وتُحذف تلقائياً خلال 24 ساعة.</span>
+        </div>
+        <div class="pillar">
+          <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <strong>اتصال آمن ومحدود</strong>
+          <span>لا يُستخدم الإنترنت إلا بطلبك المباشر عبر HTTPS (ممنوع الاتصال غير المشفر).</span>
+        </div>
+      </div>
     </section>
+
+    <article class="card">
+      <div class="section-kicker">النسخة العربية</div>
+
+      <h2>1. البيانات التي لا نجمعها</h2>
+      <ul>
+        <li>لا نجمع اسمك، بريدك الإلكتروني، رقم هاتفك، جهات اتصالك، أو أي معرّفات شخصية أو إعلانية.</li>
+        <li>لا نرفع ملاحظاتك، مهامك، عاداتك، جلسات البومودورو، ورد القرآن، سجل الحفظ، الأذكار، أو قائمة تطبيقاتك لأي خادم خارجي.</li>
+        <li>لا نستخدم أي خدمات تحليلات (Analytics) أو تتبع سلوك أو تقارير أعطال تابعة لجهات خارجية.</li>
+        <li>تم تعطيل النسخ الاحتياطي السحابي التلقائي (<code>allowBackup="false"</code>) لضمان بقاء بياناتك محصورة على جهازك فقط.</li>
+      </ul>
+
+      <h2>2. الصلاحيات والخدمات المستخدمة ولماذا نطلبها</h2>
+      <div class="perm-list">
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">عرض التطبيقات القابلة للتشغيل (<code>&lt;queries&gt;</code>)</span>
+            <span class="pill">أساسية للّانشر</span>
+          </div>
+          <p>تُستخدم لقراءة قائمة التطبيقات القابلة للتشغيل والبحث فيها وفتحها عند استخدام «سكون» كشاشة رئيسية (Home Launcher). تبقى القائمة محلياً في ذاكرة جهازك فقط.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">الموقع التقريبي (<code>ACCESS_COARSE_LOCATION</code>)</span>
+            <span class="pill opt">اختياري</span>
+          </div>
+          <p>يُستخدم عند طلبك فقط لحساب مواقيت الصلاة واتجاه القبلة محلياً على جهازك بدقة مستوى المدينة فقط، واستخراج اسم المدينة عبر <code>Geocoder</code> المدمج في أندرويد. يمكنك اختيار مدينتك يدوياً في أي وقت دون منح صلاحية الموقع.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">الميكروفون والتعرّف الصوتي (<code>RECORD_AUDIO</code>)</span>
+            <span class="pill opt">اختياري</span>
+          </div>
+          <p>يُستخدم حصرياً عند ضغطك على زر التسميع الصوتي في أداة <strong>حفظ القرآن الكريم</strong> لمقارنة تلاوتك بالآيات عبر خدمة <code>SpeechRecognizer</code> المدمجة في أندرويد (مع تفضيل المعالجة المحلية على الجهاز عند توفرها). <strong>لا يقوم سكون أبداً</strong> بتسجيل أو حفظ أو رفع أي ملفات صوتية.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">خدمة إمكانية الوصول (<code>AccessibilityService API</code>)</span>
+            <span class="pill opt">اختياري</span>
+          </div>
+          <p>تُستخدم حصرياً عند تفعيلك لها لـ: (1) اكتشاف وحظر مقاطع الفيديو القصيرة المشتّتة (YouTube Shorts، Instagram Reels، Facebook Reels)، و(2) العودة التلقائية للشاشة الرئيسية عند انتهاء مؤقت «وقفة التأمّل» الذي حددته بنفسك. <strong>لا يقرأ التطبيق أبداً</strong> كلمات المرور أو الرسائل أو النصوص الشخصية، ولا يجمع أو يخزّن أو يشارك أي محتوى من شاشتك.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">الوصول للإشعارات وعدم الإزعاج (<code>Notification Listener</code> &amp; <code>ACCESS_NOTIFICATION_POLICY</code>)</span>
+            <span class="pill opt">اختياري</span>
+          </div>
+          <p>تُستخدم محلياً فقط لكتم الإشعارات المشتّتة وتفعيل وضع عدم الإزعاج أثناء «وضع التركيز» أو وقت الصلاة، مع حفظ الإشعارات المكتومة مؤقتاً في صندوق التركيز بتشفير <strong>AES-256-GCM</strong> (عبر Android Keystore) وحذفها تلقائياً بعد <strong>24 ساعة</strong> كحد أقصى. لا يغادر محتوى إشعاراتك جهازك مطلقاً.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">الخدمات الأمامية (<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code>)</span>
+            <span class="pill opt">عند الاستخدام</span>
+          </div>
+          <p>تُستخدم خدمة تشغيل الصوت الأمامية لاستمرار تلاوة القرآن والأذان بثبات في الخلفية أو أثناء قفل الشاشة مع إشعار تحكم وزر إيقاف واضح. وتُستخدم خدمة <code>specialUse</code> الاختيارية (يمكنك إيقافها من إعدادات الصلاة) لعرض شريط مواقيت الصلوات الخمس والعدّاد التنازلي للصلاة القادمة.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">الإشعارات والمنبّهات الدقيقة (<code>POST_NOTIFICATIONS</code>، <code>POST_PROMOTED_NOTIFICATIONS</code>، <code>SCHEDULE_EXACT_ALARM</code>، <code>RECEIVE_BOOT_COMPLETED</code>)</span>
+            <span class="pill opt">اختياري</span>
+          </div>
+          <p>تُستخدم لإطلاق الأذان، تنبيهات ما قبل الصلاة والإقامة، مؤقتات البومودورو ووقفة التأمّل، تذكيرات العادات والأذكار، وإعادة جدولة التنبيهات تلقائياً بعد إعادة تشغيل الجهاز.</p>
+        </div>
+      </div>
+
+      <h2>3. الاتصالات الشبكية (HTTPS فقط)</h2>
+      <p>يمنع التطبيق أي اتصال غير مشفر (<code>usesCleartextTraffic="false"</code>)، ولا يتصل بالإنترنت إلا عند طلبك المباشر لإحدى الميزات الاختيارية التالية:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الخدمة / النطاق</th>
+              <th>الغرض</th>
+              <th>البيانات المرسلة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>mp3quran.net</code>، <code>everyayah.com</code>، <code>cdn.islamic.network</code></td>
+              <td>بث أو تحميل تلاوات القرآن الكريم الاختيارية</td>
+              <td>طلب الملف الصوتي فقط (دون أي بيانات شخصية)</td>
+            </tr>
+            <tr>
+              <td><code>pub-4bb4d28ad0b44017bbacdcc7d1f152c3.r2.dev</code></td>
+              <td>تحميل حزم أصوات الأذان والأذكار الاختيارية (مع تحقق SHA-256)</td>
+              <td>طلب حزمة الصوت فقط</td>
+            </tr>
+            <tr>
+              <td><code>cdn.jsdelivr.net</code></td>
+              <td>تحميل ملفات روايات وخطوط المصحف الاختيارية (KFGQPC)</td>
+              <td>طلب ملفات الرواية فقط</td>
+            </tr>
+            <tr>
+              <td><code>nominatim.openstreetmap.org</code></td>
+              <td>البحث اليدوي عن اسم مدينة لمواقيت الصلاة</td>
+              <td>نص البحث الذي كتبته فقط</td>
+            </tr>
+            <tr>
+              <td>Google Play In-App Updates</td>
+              <td>التحقق من توفر تحديثات رسمية للتطبيق عبر متجر Google Play</td>
+              <td>تتم عبر خدمات Google Play الرسمية فقط</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. أمان البيانات والاحتفاظ بها وحذفها</h2>
+      <ul>
+        <li>تُخزّن جميع تفضيلاتك وبياناتك داخل المساحة الخاصة بالتطبيق على جهازك فقط.</li>
+        <li>إشعارات «صندوق التركيز» تُشفّر بـ <strong>AES-256-GCM</strong> وتُحذف تلقائياً خلال 24 ساعة، كما يمكنك مسحها يدوياً في أي لحظة.</li>
+        <li><strong>حذف جميع بياناتك:</strong> لأننا لا نملك خوادم تخزّن بياناتك، يمكنك حذف كل بياناتك بشكل نهائي وفوري في أي وقت عبر <strong>مسح بيانات التطبيق</strong> من إعدادات أندرويد أو <strong>إلغاء تثبيت التطبيق</strong>.</li>
+      </ul>
+
+      <h2>5. خصوصية الأطفال</h2>
+      <p>لا يجمع تطبيق «سكون» أي بيانات شخصية من أي مستخدم، بما في ذلك الأطفال دون سن 13 عاماً، ولا يحتوي على إعلانات أو روابط تتبع.</p>
+
+      <h2>6. تحديثات هذه السياسة والتواصل معنا</h2>
+      <p>قد نحدّث هذه السياسة عند إضافة ميزات جديدة مع توضيح تاريخ آخر تحديث في أعلى الصفحة. لأي استفسار يتعلق بالخصوصية أو التطبيق، تواصل معنا مباشرة:</p>
+      <div class="contact-box">
+        <span><strong>المطوّر / Developer:</strong> DuckTeam (Sukoon)</span>
+        <a href="mailto:mohamedmagdyelsayed7@gmail.com">mohamedmagdyelsayed7@gmail.com</a>
+      </div>
+    </article>
+
+    <!-- ==================== ENGLISH SECTION ==================== -->
+    <section id="en" class="hero en">
+      <div class="badge-row">
+        <span class="badge ok">Zero Ads &amp; Trackers</span>
+        <span class="badge">100% On-Device</span>
+        <span class="badge">HTTPS Only</span>
+      </div>
+      <h1>Privacy Policy — Sukoon</h1>
+      <div class="meta">
+        Last Updated: December 2026 &nbsp;•&nbsp; Package: <code>com.duckteam.sukoonlauncher</code>
+      </div>
+      <p class="lead">
+        At <strong>Sukoon</strong>, privacy is a core principle, not an afterthought. Sukoon is engineered to operate <strong>locally on your device</strong> with no account required, zero ads, zero analytics trackers, and zero collection, sale, or sharing of personal data.
+      </p>
+    </section>
+
+    <article class="card en">
+      <div class="section-kicker">English Version</div>
+
+      <h2>1. Data We Do NOT Collect</h2>
+      <ul>
+        <li>We do not collect your name, email address, phone number, contacts, or any personal or advertising identifiers (no <code>AD_ID</code>).</li>
+        <li>We never upload your notes, tasks, habits, Pomodoro sessions, Quran reading or memorization progress, Azkar, or installed apps list to any external server.</li>
+        <li>We do not integrate any third-party advertising, behavioral analytics, or crash-tracking SDKs.</li>
+        <li>Android cloud auto-backup is disabled (<code>allowBackup="false"</code>) so your local records stay strictly on your device.</li>
+      </ul>
+
+      <h2>2. Permissions &amp; Why We Request Them</h2>
+      <div class="perm-list">
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">Launchable Apps Visibility (<code>&lt;queries&gt;</code>)</span>
+            <span class="pill">Core Launcher</span>
+          </div>
+          <p>Required to list, search, and launch installed apps when using Sukoon as your Home Launcher (<code>CATEGORY_HOME</code>). Your app list never leaves your device.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">Approximate Location (<code>ACCESS_COARSE_LOCATION</code>)</span>
+            <span class="pill opt">Optional</span>
+          </div>
+          <p>Used on demand at city-level precision only to compute prayer times and Qibla direction locally on-device, resolving the city name via Android's built-in <code>Geocoder</code>. You can select your city manually at any time without granting location access.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">Microphone &amp; Speech Recognition (<code>RECORD_AUDIO</code>)</span>
+            <span class="pill opt">Optional</span>
+          </div>
+          <p>Used exclusively when you tap the microphone inside the <strong>Quran Hifz (Memorization)</strong> tool to match your recitation against verses using Android's built-in <code>SpeechRecognizer</code> (preferring on-device recognition when available). <strong>Sukoon never records, saves, or uploads</strong> any audio files or voice recordings.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">Accessibility Service (<code>AccessibilityService API</code>)</span>
+            <span class="pill opt">Optional</span>
+          </div>
+          <p>Used strictly when enabled by you to: (1) detect and exit distracting short-form video feeds (YouTube Shorts, Instagram Reels, Facebook Reels), and (2) automatically return Home when your self-selected Mindful Pause timer expires. <strong>Sukoon never reads</strong> passwords, messages, or personal text, and never collects, stores, or transmits any screen content.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">Notification Access &amp; Do Not Disturb (<code>Notification Listener</code> &amp; <code>ACCESS_NOTIFICATION_POLICY</code>)</span>
+            <span class="pill opt">Optional</span>
+          </div>
+          <p>Used locally only to silence distracting notifications and manage Do Not Disturb during Focus Mode or Prayer Auto-Focus. Captured alerts are stored locally in your Focus Inbox encrypted with <strong>AES-256-GCM</strong> (via Android Keystore) and automatically deleted within <strong>24 hours</strong>. Notification content never leaves your device.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">Foreground Services (<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code>)</span>
+            <span class="pill opt">On Demand</span>
+          </div>
+          <p><code>mediaPlayback</code> keeps Quran recitations and Adhan audio playing reliably in the background or when locked with visible playback/stop controls. <code>specialUse</code> powers the optional, toggleable ongoing notification bar displaying today's 5 prayer times and countdown to the next prayer.</p>
+        </div>
+
+        <div class="perm-item">
+          <div class="perm-head">
+            <span class="perm-title">Notifications &amp; Exact Alarms (<code>POST_NOTIFICATIONS</code>, <code>POST_PROMOTED_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code>, <code>RECEIVE_BOOT_COMPLETED</code>)</span>
+            <span class="pill opt">Optional</span>
+          </div>
+          <p>Used to deliver timely Adhan alerts, pre-prayer and Iqama reminders, Pomodoro and Mindful Pause timers, optional habit/Azkar reminders, and to reschedule alarms after device reboot.</p>
+        </div>
+      </div>
+
+      <h2>3. Network Connections (HTTPS Only)</h2>
+      <p>Cleartext traffic is strictly disabled (<code>usesCleartextTraffic="false"</code>). Network requests happen only upon your explicit action for optional features:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Service / Domain</th>
+              <th>Purpose</th>
+              <th>Data Sent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>mp3quran.net</code>, <code>everyayah.com</code>, <code>cdn.islamic.network</code></td>
+              <td>Optional Quran recitation streaming &amp; offline downloads</td>
+              <td>Audio file request only (no personal data)</td>
+            </tr>
+            <tr>
+              <td><code>pub-4bb4d28ad0b44017bbacdcc7d1f152c3.r2.dev</code></td>
+              <td>Optional Adhan &amp; Dhikr audio packs (SHA-256 verified)</td>
+              <td>Audio pack request only</td>
+            </tr>
+            <tr>
+              <td><code>cdn.jsdelivr.net</code></td>
+              <td>Optional Mushaf Riwayah text &amp; font assets (KFGQPC)</td>
+              <td>Asset request only</td>
+            </tr>
+            <tr>
+              <td><code>nominatim.openstreetmap.org</code></td>
+              <td>Manual city search for prayer time coordinates</td>
+              <td>User-typed city query text only</td>
+            </tr>
+            <tr>
+              <td>Google Play In-App Updates</td>
+              <td>Checking for official app updates via Google Play</td>
+              <td>Handled exclusively by Google Play services</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Data Security, Retention &amp; Deletion</h2>
+      <ul>
+        <li>All app preferences, notes, tasks, and spiritual progress remain strictly in app-private local storage on your device.</li>
+        <li>Focus Inbox notifications are encrypted using <strong>AES-256-GCM</strong> and auto-expire after 24 hours (or can be cleared manually at any time).</li>
+        <li><strong>Deleting Your Data:</strong> Because Sukoon does not store your data on any remote server, you can permanently delete 100% of your data immediately at any time by clearing app storage in Android Settings or uninstalling the app.</li>
+      </ul>
+
+      <h2>5. Children's Privacy</h2>
+      <p>Sukoon does not knowingly collect personal information from anyone, including children under the age of 13, and contains no ads or tracking mechanisms.</p>
+
+      <h2>6. Policy Updates &amp; Contact</h2>
+      <p>We may update this Privacy Policy as new features are introduced, reflecting the revision date at the top of this page. For any privacy questions or requests, please contact us:</p>
+      <div class="contact-box">
+        <span><strong>Developer:</strong> DuckTeam (Sukoon)</span>
+        <a href="mailto:mohamedmagdyelsayed7@gmail.com">mohamedmagdyelsayed7@gmail.com</a>
+      </div>
+    </article>
+
+    <footer class="footer">
+      Sukoon — <code>com.duckteam.sukoonlauncher</code>
+    </footer>
   </main>
 </body>
 </html>
